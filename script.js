@@ -1,9 +1,4 @@
-// Paste your song's YouTube link here
-const SONG = "https://youtu.be/pliJDws_Cyw?si=sKHjNX_uOJO8PgTy";
 
-const id = SONG.match(/(?:v=|youtu\.be\/)([\w-]{11})/);
-if (id) document.getElementById("video").src =
-    `https://www.youtube.com/embed/${id[1]}?loop=1&playlist=${id[1]}`;
 
 const months = [
     ["January", "Just a boy who is focusing on career and he don't loved by anyone. he just want love because he never get it by anyone."],

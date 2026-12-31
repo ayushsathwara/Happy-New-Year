@@ -2,28 +2,59 @@
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Happy New Year Kitty</title>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Anton&family=Damion&family=Gochi+Hand&family=Parisienne&family=Patrick+Hand&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Smile</title>
+    <style>
+        body {
+            margin: 0;
+        }
+
+        #page {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        #start {
+            position: fixed;
+            inset: 0;
+            display: none;
+            place-items: center;
+            background: #f3eedc;
+            cursor: pointer;
+        }
+
+        #start span {
+            font: 28px cursive;
+            color: #9b59c6;
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
 </head>
 
-<body class="cover">
-  <span class="deco tl">❦</span>
-  <span class="deco tr">⭐﹏⭐﹏⭐</span>
-  <span class="deco br">❦</span>
-  <span class="deco bl">🐹💗</span>
+<body>
+    <iframe id="page" src="cover.html" title="Our story"></iframe>
+    <audio id="music" src="song.mp3" loop preload="auto"></audio>
+    <div id="start"><span>💌<br>Tap to open your surprise</span></div>
 
-  <div class="title">
-    <h1>HAPPY<br>NEW YEAR</h1>
-    <div class="polaroid center"><img src="images/cover.jpg" alt="Us"></div>
-    <span class="love l">&lt;3</span>
-  </div>
+    <script>
+        const music = document.getElementById("music");
+        const start = document.getElementById("start");
 
-  <a class="search" href="page2.html">🔍 Click to see your surprise 🐱</a>
+        function playSong() {
+            music.play().then(() => start.style.display = "none").catch(() => { });
+        }
+
+        // try to play at once; if blocked, show the tap screen
+        music.play().catch(e => {
+            if (e.name === "NotAllowedError") start.style.display = "grid";
+        });
+        start.onclick = playSong;
+    </script>
 </body>
 
 </html>
