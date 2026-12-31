@@ -452,3 +452,48 @@ main {
         line-height: 1.5;
     }
 }
+
+/* ===== LETTER PAGE ===== */
+.letter-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 30px;
+    gap: 10px;
+    text-align: center;
+}
+
+.letter {
+    width: min(700px, 100%);
+    background: #fffdf6;
+    text-align: left;
+    padding: 40px;
+    box-shadow: 0 6px 20px #0003;
+    border: 2px dashed #e8bfd0;
+}
+
+.letter p {
+    font-size: clamp(19px, 3vw, 26px);
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.letter .sign {
+    text-align: right;
+    margin-bottom: 0;
+}
+
+.letter-page .search {
+    margin-top: 20px;
+}
+
+@media (max-width: 700px) {
+    .letter-page {
+        padding: 30px 22px;
+    }
+
+    .letter {
+        padding: 24px 18px;
+    }
+}
