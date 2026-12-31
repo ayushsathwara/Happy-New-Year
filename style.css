@@ -317,3 +317,138 @@ main {
         top: -40px;
     }
 }
+
+/* ===== PHONE VIEW ===== */
+@media (max-width: 700px) {
+
+    /* smaller stickers and lace */
+    .tl,
+    .br {
+        font-size: 60px;
+    }
+
+    .tr {
+        font-size: 16px;
+    }
+
+    .bl {
+        font-size: 46px;
+    }
+
+    .lace::before,
+    .lace::after {
+        width: 12px;
+    }
+
+    .lace::before {
+        border-right-width: 5px;
+    }
+
+    .lace::after {
+        border-left-width: 5px;
+    }
+
+    /* cover page */
+    .cover {
+        min-height: 100svh;
+        padding: 60px 10px 100px;
+        gap: 50px;
+    }
+
+    h1 {
+        font-size: 21vw;
+    }
+
+    .center {
+        width: 34%;
+        padding: 5px 5px 18px;
+    }
+
+    .love {
+        font-size: 30px;
+        left: 0;
+        top: -35px;
+    }
+
+    .search {
+        font-size: 17px;
+        padding: 10px 18px;
+        white-space: nowrap;
+    }
+
+    /* song section */
+    .song {
+        flex-direction: column;
+        min-height: auto;
+        gap: 20px;
+        padding: 60px 24px 90px;
+    }
+
+    .left {
+        transform: scale(.75);
+        margin: -42px -50px;
+        flex-shrink: 0;
+    }
+
+    .right {
+        width: 100%;
+    }
+
+    /* months: same left-right layout as laptop */
+    h3 {
+        font-size: 34px;
+    }
+
+    main {
+        padding: 0 22px;
+    }
+
+    .month {
+        grid-template-columns: 42% 1fr;
+        gap: 0 10px;
+        margin-bottom: 30px;
+    }
+
+    .month.flip {
+        grid-template-columns: 1fr 42%;
+    }
+
+    .month h4 {
+        font-size: 28px;
+    }
+
+    .month img {
+        height: 34vw;
+    }
+
+    .month p {
+        font-size: clamp(14px, 3.9vw, 19px);
+        line-height: 1.4;
+    }
+
+    .flip img {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .flip p {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    /* ending circle */
+    .final {
+        min-height: 100svh;
+        padding: 50px 14px 90px;
+    }
+
+    .ring {
+        width: 90vw;
+    }
+
+    .ring p {
+        border-width: 5px;
+        font-size: 4vw;
+        line-height: 1.5;
+    }
+}
